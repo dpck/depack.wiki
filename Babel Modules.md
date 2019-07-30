@@ -1,7 +1,4 @@
- Since _Compiler_`v20190709`, the modules imports from _Babel_ have been working semi-correctly, because the default import is not compatible with the way that the default object is exported.
-
-- [x] Can import named exports.
-- [ ] Can import default export.
+ Since _Compiler_`v20190709`, the modules imports from _Babel_ have been working semi-correctly, because although it is possible to compile a _Babel_-transpiled module with _Closure Compiler_, the compatibility between the two is not ensured for default exports.
 
 _The following source code is used in the example on this page._
 
@@ -85,14 +82,16 @@ exports.default = _default;
 </td></tr>
 </table>
 
- <table>
+ Because of how [CommonJS Compatibility](CommonJS-Compatibility) is implemented, all _RequireJS_ modules will only make accessible a single default object, without named exports.
+
+<table>
 <tr><th colspan="2">
-<em>The script to import Babel-compiled modules in Closure Compiler is now:</em>
+<em>The script to import Babel-compiled modules in ES6 Code is now:</em>
 </th></tr>
 <tr><td>
 
 ```js
-import erte from 'babel-module'
+import erte from '@fixture/babel'
 
 console.log(erte.default())
 console.log(erte.c(''))
@@ -185,18 +184,16 @@ TypeError: _build.default.default is not a function
 </td><td>
 
 **Conclusion**
-- [ ] no ide support
-- [ ] no development environment
-- [ ] default.default
+- [ ] No IDE support, e.g., VS Code does not infer `.default` property.
+- [ ] No development environment, because _Babel_-runtime will throw on trying to access the `.default` property.
 
 </td></tr>
-<tr><td colspan="2">Because of referring to the default import as .default, the compatibility with <em>Babel</em> is broken. It's better to use <a href="https://github.com/a-la/alamode/"><em>ÀLaMode</em></a> which is compatible with Closure Compiler.</td></tr>
+<tr><td colspan="2">Because of referring to the default import as <code>.default</code>, the compatibility with <em>Babel</em> is broken for default imports. Therefore, it's better to use <a href="https://github.com/a-la/alamode/"><em>ÀLaMode</em></a> for transpilation which is compatible with Closure Compiler.</td></tr>
 </table>
 
 ---
 
-> <a name="importing--named--modules">Importing `{ named }` modules</a> on Babel-compiled modules is not supported because they are still _require.js_ modules! The example below demonstrates what happens:
-
+To see what happens when trying to import `{ named }` exports, refer to the example below.
 ```js
 import erte, { c, b } from '@fixture/babel'
 
@@ -215,8 +212,8 @@ java -jar /Users/zavr/node_modules/google-closure-compiler-java/compiler.jar \
 PRETTY_PRINT --process_common_js_modules --package_json_entry_names module,main \
 --entry_point e/1.js --externs ../externs/v8/global.js --externs \
 ../externs/v8/global/buffer.js --externs ../externs/v8/nodejs.js
-Dependencies: @a-la/fixture-babel
-Running Google Closure Compiler 20190709..          
+Modules: b/i.js
+Running Google Closure Compiler 20190709            
 ```
 </td></tr>
 <tr><td><code>depack e/1 -c -a -p --process_common_js_modules</code>
@@ -226,11 +223,11 @@ Running Google Closure Compiler 20190709..
 ```js
 Exit code 2
 e/1.js:1: ERROR - [JSC_DOES_NOT_HAVE_EXPORT] Requested module does not have an export "b".
-import erte, { c, b } from '@a-la/fixture-babel'
+import erte, { c, b } from '../b/i'
 ^
 
 e/1.js:1: ERROR - [JSC_DOES_NOT_HAVE_EXPORT] Requested module does not have an export "c".
-import erte, { c, b } from '@a-la/fixture-babel'
+import erte, { c, b } from '../b/i'
 ^
 
 2 error(s), 0 warning(s)
@@ -239,7 +236,7 @@ import erte, { c, b } from '@a-la/fixture-babel'
 </td></tr>
 <tr><td><strong>stdout</strong>
 
-<code><EMPTY></code>
+<code>&lt;EMPTY&gt;</code>
 
 The named import syntax on <em>CommonJS</em> modules is not supported unless there is an ECMA6 version of the script which will be detected by static analysis in the <code>module</code> field of the <em>package.json</em> file. Therefore it's good idea to publish the module also with the build for the compiler to include the source code of the package in another package being built.</td></tr>
 </table>
