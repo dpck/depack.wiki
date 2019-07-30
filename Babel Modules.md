@@ -242,6 +242,3 @@ The named import syntax on <em>CommonJS</em> modules is not supported unless the
 </table>
 
 
-<p align="center"><a href="#table-of-contents">
-[[/.documentary/section-breaks/0.svg]]
-</a></p>
