@@ -56,7 +56,7 @@ _ES6 modules_ make the correct static analysis of programs possible since export
 
 ## Enabling Processing Of CommonJS Modules
 
-The _Closure Compiler_ requires a special flag `--process_common_js_modules` to enable processing _CommonJS_ modules, otherwise, files will be treated as ES6 modules and when trying to make an import, there would be an error saying _Requested module does not have an export "default"._:
+The _Closure Compiler_ requires a special flag `--process_common_js_modules` to enable processing _CommonJS_ modules, otherwise, files will be treated as ES6 modules and when trying to make an import, there would be an error saying that the properties being imported are not found in the module:
 
 <table>
 <tr><th colspan="2"></th></tr>
@@ -83,13 +83,14 @@ console.log(commonJs)
 const commonJs2 = require('./common-js2')
 
 module.exports = () => {
-  console.log('default common js export')
+  console.log('Def CJS export')
 }
 module.exports['named'] = () => {
-  console.log('named common js export')
+  console.log('Named CJS export')
 }
 
-console.log('requiring a cjs from cjs:')
+console.log('Requiring CJS '
+  + 'from CJS:')
 console.log(commonJs2)
 ```
 </td></tr>
@@ -113,7 +114,7 @@ _Depack_ will perform static analysis by looking at all dependencies recursively
 
 The require statement will not trigger the addition of the flag if:
 
-- [ ] It appears in the entry file passed to _Depack_. It makes it possible to do common things like the example below:
+- [x] It appears in the entry file passed to _Depack_. It makes it possible to do common things like the example below:
     ```js
     const version = require('../package.json')['version']
     console.log(version)
@@ -121,7 +122,7 @@ The require statement will not trigger the addition of the flag if:
     // 2. use only for bins, as if used in a lib, the container package's
     //    package.json will be read.
     ```
-- [ ] It's not pure, e.g., a comment is added `require(/**/'depack')`
+- [x] It's not pure, e.g., a comment is added `require(/**/'depack')`
 
 In scenarios above, the compiler will leave the `require` call as it is because there was no `process_common_js_modules` flag. However, if there were other packages in _CommonJS_ format (required via the `main` field of their `package.json`), **ALL** requires will be processed. If _Depack_ didn't detect a _CommonJS_ module when you know there is one, just add the flag manually. Finally, _Depack_ assumes that the entry point is in ES6.
 
@@ -131,17 +132,17 @@ In scenarios above, the compiler will leave the `require` call as it is because 
 
 ## Single Default Export
 
-> The idea is actually that you can do the following, <em>
+It is not possible to import named exports from _CommonJS_ modules. There is a single default export that must be imported, and named exports will be its properties.
+
+> tldr;
 >    ```js
 >    import commonJs from 'common-js'
 >    commonJs('hello')
 >    commonJs.named('world')
 >    ```
 
-</em>
-
 <table>
-<tr><th colspan="2">A <em>CommonJS</em> package required from an ECMA module will have only a single default exported object. The default export will be accessible via the <code>default</code> property, and other methods via all other properties.
+<tr><th colspan="2">A <em>CommonJS</em> package required from an ECMA module will have only a single default exported object, with named exports defined on it.
 </th></tr>
 <tr><td colspan="2">
 
@@ -177,13 +178,14 @@ console.log(commonJs)
 const commonJs2 = require('./common-js2')
 
 module.exports = () => {
-  console.log('default common js export')
+  console.log('Def CJS export')
 }
 module.exports['named'] = () => {
-  console.log('named common js export')
+  console.log('Named CJS export')
 }
 
-console.log('requiring a cjs from cjs:')
+console.log('Requiring CJS '
+  + 'from CJS:')
 console.log(commonJs2)
 ```
 </td><td>
@@ -191,16 +193,17 @@ console.log(commonJs2)
 ```js
 // common-js2.js
 module.exports = () => {
-  console.log('default common js export2')
+  console.log('Def CJS export2')
 }
 module.exports['named'] = () => {
-  console.log('named common js export2')
+  console.log('Named CJS export2')
 }
 
 
 
 
-// standard node require way to import
+
+// standard Node require
 ```
 </td></tr>
 <tr><td colspan="2">The <em>CommonJS</em> can be required by other <em>CommonJS</em> modules in the standard <code>require</code> way.</td></tr>
@@ -208,23 +211,41 @@ module.exports['named'] = () => {
 
 
 <table>
-<tr><th colspan="2">Default importing of CommonJS module works by assigning the default export to the default import and named exports as its properties.</th></tr>
+<tr><th colspan="2">
+To use CJS from Ecma, import a single default export, and access its properties for named exports.
+</th></tr>
 <tr><td>
 
 <details>
 <summary>Show Compiled Version</summary>
 
 ```js
-e/2.jsx? does not exist, and index.jsx? file is not found in e/2
+'use strict';
+var a = () => {
+  console.log("Def CJS export2");
+};
+a.named = () => {
+  console.log("Named CJS export2");
+};
+var b = () => {
+  console.log("Def CJS export");
+};
+b.named = () => {
+  console.log("Named CJS export");
+};
+console.log("Requiring CJS from CJS:");
+console.log(a);
+console.log("Requiring a CommonJS from ecma:");
+console.log(b);
 ```
 </details>
 </td>
 <td>
 
 ```js
-requiring a cjs from cjs:
+Requiring CJS from CJS:
 { [Function: a] named: [Function] }
-requiring a common js from ecma:
+Requiring a CommonJS from ecma:
 { [Function: b] named: [Function] }
 ```
 </td></tr>
