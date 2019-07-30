@@ -3,6 +3,8 @@
 - [x] Can import named exports.
 - [ ] Can import default export.
 
+_The following source code is used in the example on this page._
+
 <table>
 <tr><th>Source (<a href="https://github.com/a-la/fixture-babel/blob/master/src/index.js">@a-la/fixture-babel</a>)</th></tr>
 <tr><td>
@@ -85,19 +87,48 @@ exports.default = _default;
 
  _The script to import Babel-compiled modules in Closure Compiler is now:_
 
+<table>
+<tr><td>
+
 ```js
-import erte from '@fixture/babel'
+import erte from 'babel'
 
 console.log(erte.default())
 console.log(erte.c(''))
 console.log(erte.b(''))
 ```
+</td>
+<td>
+
+- ✅Do import a single default object.
+- ⛔️Do NOT import named exports.
+</td></tr>
+</table>
 
 <table>
 <tr><th colspan="2"><em>Command & Generated JS</em></th></tr>
 <tr><td colspan="2">
 
 ```
+java -jar /Users/zavr/node_modules/google-closure-compiler-java/compiler.jar \
+--compilation_level ADVANCED --language_out ECMASCRIPT_2017 --formatting \
+PRETTY_PRINT --process_common_js_modules --package_json_entry_names module,main \
+--entry_point example/babel.js --externs ../externs/v8/global.js --externs \
+../externs/v8/global/buffer.js --externs ../externs/v8/nodejs.js
+Dependencies: @a-la/fixture-babel
+node_modules/@a-la/fixture-babel/build/index.js:6: WARNING - [JSC_TYPE_MISMATCH] assignment to property b of module$node_modules$$a_la$fixture_babel$build$index.default
+found   : undefined
+required: function(?): ?
+exports.default = exports.b = exports.c = void 0;
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+node_modules/@a-la/fixture-babel/build/index.js:6: WARNING - [JSC_TYPE_MISMATCH] assignment to property c of module$node_modules$$a_la$fixture_babel$build$index.default
+found   : undefined
+required: function(string): ?
+exports.default = exports.b = exports.c = void 0;
+                              ^^^^^^^^^^^^^^^^^^
+
+0 error(s), 2 warning(s), 96.2% typed
 
 ```
 </td></tr>
@@ -107,13 +138,16 @@ console.log(erte.b(''))
 <tr><td>
 
 ```js
-Exit code 1
-e/b.js:1: ERROR - [JSC_JS_MODULE_LOAD_WARNING] Failed to load module "../b"
-import erte from '../b'
-^
-
-1 error(s), 0 warning(s)
-
+'use strict';
+var a = {};
+Object.defineProperty(a, "__esModule", {value:!0});
+a.default = a.a = a.b = void 0;
+a.b = b => "c" + (b ? `-${b}` : "");
+a.a = b => "b" + (b ? `-${b}` : "");
+a.default = () => "erte";
+console.log(a.default());
+console.log(a.b(""));
+console.log(a.a(""));
 ```
 
 </td><td>
@@ -174,12 +208,12 @@ console.log(b())
 
 ```
 java -jar /Users/zavr/node_modules/google-closure-compiler-java/compiler.jar \
---compilation_level ADVANCED --language_out ECMASCRIPT_2017 --formatting PRETTY_PRINT \
---process_common_js_modules --package_json_entry_names module,main --entry_point e/1.js \
---externs ../externs/v8/global.js --externs ../externs/v8/global/buffer.js --externs \
-../externs/v8/nodejs.js
+--compilation_level ADVANCED --language_out ECMASCRIPT_2017 --formatting \
+PRETTY_PRINT --process_common_js_modules --package_json_entry_names module,main \
+--entry_point e/1.js --externs ../externs/v8/global.js --externs \
+../externs/v8/global/buffer.js --externs ../externs/v8/nodejs.js
 Dependencies: @a-la/fixture-babel
-Running Google Closure Compiler 20190709..          
+Running Google Closure Compiler 20190709            
 ```
 </td></tr>
 <tr><td><code>depack e/1 -c -a -p --process_common_js_modules</code>
