@@ -236,9 +236,9 @@ import erte, { c, b } from '../b/i'
 </td></tr>
 <tr><td><strong>stdout</strong>
 
-<code>&lt;EMPTY&gt;</code>
-
-The named import syntax on <em>CommonJS</em> modules is not supported unless there is an ECMA6 version of the script which will be detected by static analysis in the <code>module</code> field of the <em>package.json</em> file. Therefore it's good idea to publish the module also with the build for the compiler to include the source code of the package in another package being built.</td></tr>
+<code>&lt;EMPTY&gt;</code></td></tr>
 </table>
+
+The named import syntax on _CommonJS_ modules is not supported unless there is an ECMA6 version of the script which will be detected by static analysis in the `module` field of the _package.json_ file. Thus it's a good idea to publish the module also with the build for the compiler to include the source code of the package in another package being built.
 
 
