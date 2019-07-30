@@ -83,10 +83,10 @@ console.log(commonJs)
 const commonJs2 = require('./common-js2')
 
 module.exports = () => {
-  console.log('Def CJS export')
+  console.log('Def CJS')
 }
 module.exports['named'] = () => {
-  console.log('Named CJS export')
+  console.log('Named CJS')
 }
 
 console.log('Requiring CJS '
@@ -178,10 +178,10 @@ console.log(commonJs)
 const commonJs2 = require('./common-js2')
 
 module.exports = () => {
-  console.log('Def CJS export')
+  console.log('Def CJS')
 }
 module.exports['named'] = () => {
-  console.log('Named CJS export')
+  console.log('Named CJS')
 }
 
 console.log('Requiring CJS '
@@ -193,10 +193,10 @@ console.log(commonJs2)
 ```js
 // common-js2.js
 module.exports = () => {
-  console.log('Def CJS export2')
+  console.log('Def CJS2')
 }
-module.exports['named'] = () => {
-  console.log('Named CJS export2')
+exports.named = () => {
+  console.log('Named CJS2')
 }
 
 
@@ -206,7 +206,7 @@ module.exports['named'] = () => {
 // standard Node require
 ```
 </td></tr>
-<tr><td colspan="2">The <em>CommonJS</em> can be required by other <em>CommonJS</em> modules in the standard <code>require</code> way.</td></tr>
+<tr><td colspan="2">The <em>CommonJS</em> can be required by other <em>CommonJS</em> modules in the standard <code>require</code> way. Although the non-quoted properties on <code>exports</code> will be renamed, this is an internal optimisation meaning that in code, all references to the properties will also be renamed.</td></tr>
 </table>
 
 
@@ -221,17 +221,18 @@ To use CJS from Ecma, import a single default export, and access its properties 
 
 ```js
 'use strict';
-var a = () => {
-  console.log("Def CJS export2");
+var a = {};
+a = () => {
+  console.log("Def CJS2");
 };
-a.named = () => {
-  console.log("Named CJS export2");
+a.a = () => {
+  console.log("Named CJS2");
 };
 var b = () => {
-  console.log("Def CJS export");
+  console.log("Def CJS");
 };
 b.named = () => {
-  console.log("Named CJS export");
+  console.log("Named CJS");
 };
 console.log("Requiring CJS from CJS:");
 console.log(a);
@@ -244,7 +245,7 @@ console.log(b);
 
 ```js
 Requiring CJS from CJS:
-{ [Function: a] named: [Function] }
+{ [Function: a] a: [Function] }
 Requiring a CommonJS from ecma:
 { [Function: b] named: [Function] }
 ```
