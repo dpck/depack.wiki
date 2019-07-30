@@ -50,9 +50,13 @@ Unlike the examples above, the infrastructure built with _Depack_ always uses mo
 
 _ES6 modules_ make the correct static analysis of programs possible since exports now are not some random object that can change at runtime by code, but a set of concrete APIs, that is, the single `default` and all `named` exports. When every single dependency of the compiled file is a module, there are no issues or special things to think about. However, when a package tries to use a CommonJS module, there are the following compatibility rules dictated by the current version of _GCC_.
 
+<p align="center"><a href="#table-of-contents">
+[[/.documentary/section-breaks/0.svg]]
+</a></p>
+
 ## Enabling Processing Of CommonJS Modules
 
-The Closure Compiler requires a special flag `--process_common_js_modules` to enable processing CommonJS modules, otherwise, files will be treated as ES6 modules and when trying to make an import, there would be a warning saying "The package does not export the required module":
+The _Closure Compiler_ requires a special flag `--process_common_js_modules` to enable processing _CommonJS_ modules, otherwise, files will be treated as ES6 modules and when trying to make an import, there would be an error saying _Requested module does not have an export "default"._:
 
 <table>
 <tr><th colspan="2"></th></tr>
@@ -65,6 +69,7 @@ import commonJs from './common-js'
 console.log('Requiring a CommonJS'
   + ' from ecma:')
 console.log(commonJs)
+
 
 
 // The default import
@@ -104,14 +109,25 @@ import commonJs from './common-js'
 <tr><td colspan="2"></td></tr>
 </table>
 
-_Depack_ will perform static analysis by looking at all dependencies recursively. When it sees an import (or require statement) that references an external package, it will find its `package.json` to find out the `main` and `module` fields. If the `main` field is found, the package is marked as _CommonJS_ module, and the flag will be added. Having a `require` statement in the source code on its own does not trigger the addition of the flag, so that packages can be imported dynamically with `require` if that is what is required. This can be used, for example, to get the current version of the package:
+_Depack_ will perform static analysis by looking at all dependencies recursively. When it sees an import (or a require statement) that references an external package, it will find its `package.json` to find out the `main` and `module` fields. If the `main` field is found, the package is marked as _CommonJS_ module, and the `--process_common_js_modules` flag will be added, otherwise, the file is just added with `--js` flag.
 
-```js
-const version = require('../package.json')['version']
-console.log(version)
-```
+The require statement will not trigger the addition of the flag if:
 
-And the compiler will leave the `require` call as it is because there was no `process_common_js_modules` flag. However, if there were packages in CommonJS format (required via the `main` field of their `package.json`), ALL requires will be processed. If _Depack_ didn't detect a CommonJS module when you know there is one, just add the flag manually. _Depack_ also assumes that all source code is in ES6 format.
+- [ ] It appears in the entry file passed to _Depack_. It makes it possible to do common things like the example below:
+    ```js
+    const version = require('../package.json')['version']
+    console.log(version)
+    // 1. the compiled file must have the same relative path as source
+    // 2. use only for bins, as if used in a lib, the container package's
+    //    package.json will be read.
+    ```
+- [ ] It's not pure, e.g., a comment is added `require(/**/'depack')`
+
+In scenarios above, the compiler will leave the `require` call as it is because there was no `process_common_js_modules` flag. However, if there were other packages in _CommonJS_ format (required via the `main` field of their `package.json`), **ALL** requires will be processed. If _Depack_ didn't detect a _CommonJS_ module when you know there is one, just add the flag manually. Finally, _Depack_ assumes that the entry point is in ES6.
+
+<p align="center"><a href="#table-of-contents">
+[[/.documentary/section-breaks/1.svg]]
+</a></p>
 
 ## Single Default Export
 
@@ -145,6 +161,7 @@ import commonJs from './common-js'
 console.log('Requiring a CommonJS'
   + ' from ecma:')
 console.log(commonJs)
+
 
 
 // The default import
