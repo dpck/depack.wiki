@@ -85,9 +85,10 @@ exports.default = _default;
 </td></tr>
 </table>
 
- _The script to import Babel-compiled modules in Closure Compiler is now:_
-
-<table>
+ <table>
+<tr><th colspan="2">
+<em>The script to import Babel-compiled modules in Closure Compiler is now:</em>
+</th></tr>
 <tr><td>
 
 ```js
@@ -115,14 +116,14 @@ java -jar /Users/zavr/node_modules/google-closure-compiler-java/compiler.jar \
 PRETTY_PRINT --process_common_js_modules --package_json_entry_names module,main \
 --entry_point e/b.js --externs ../externs/v8/global.js --externs \
 ../externs/v8/global/buffer.js --externs ../externs/v8/nodejs.js
-Modules: b/build/index.js
-b/build/index.js:6: WARNING - [JSC_TYPE_MISMATCH] assignment to property b of module$b$build$index.default
+Modules: b/index.js
+b/index.js:6: WARNING - [JSC_TYPE_MISMATCH] assignment to property b of module$b$index.default
 found   : undefined
 required: function(?): ?
 exports.default = exports.b = exports.c = void 0;
                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-b/build/index.js:6: WARNING - [JSC_TYPE_MISMATCH] assignment to property c of module$b$build$index.default
+b/index.js:6: WARNING - [JSC_TYPE_MISMATCH] assignment to property c of module$b$index.default
 found   : undefined
 required: function(string): ?
 exports.default = exports.b = exports.c = void 0;
@@ -213,7 +214,7 @@ PRETTY_PRINT --process_common_js_modules --package_json_entry_names module,main 
 --entry_point e/1.js --externs ../externs/v8/global.js --externs \
 ../externs/v8/global/buffer.js --externs ../externs/v8/nodejs.js
 Dependencies: @a-la/fixture-babel
-Running Google Closure Compiler 20190709            
+Running Google Closure Compiler 20190709.           
 ```
 </td></tr>
 <tr><td><code>depack e/1 -c -a -p --process_common_js_modules</code>
