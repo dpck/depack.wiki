@@ -1,9 +1,11 @@
- <table>
-<tr>
-<th>Source (<a href="https://github.com/a-la/fixture-babel/blob/master/src/index.js">@a-la/fixture-babel</a>)</th><th>Babel-<a href="https://github.com/a-la/fixture-babel/blob/master/build/index.js">compiled</a></th>
-</tr>
-<tr>
-<td>
+ Since _Compiler_`v20190709`, the modules imports from _Babel_ have been working semi-correctly, because the default import is not compatible with the way that the default object is exported.
+
+- [x] Can import named exports.
+- [ ] Can import default export.
+
+<table>
+<tr><th>Source (<a href="https://github.com/a-la/fixture-babel/blob/master/src/index.js">@a-la/fixture-babel</a>)</th></tr>
+<tr><td>
 
 ```js
 /**
@@ -31,8 +33,9 @@ export const b = (times) => {
 
 export default erte
 ```
-</td>
-<td>
+</td></tr>
+<tr><th>Babel-<a href="https://github.com/a-la/fixture-babel/blob/master/build/index.js">compiled</a></th></tr>
+<tr><td>
 
 <details>
 <summary>Show Code</summary>
@@ -77,11 +80,9 @@ var _default = erte;
 exports.default = _default;
 ```
 </details>
-</td>
-</tr>
+</td></tr>
 </table>
 
-Since _Compiler_`v20190709`, the modules imports from _Babel_ have been working semi-correctly, because the default import is not compatible with the way that the default object is exported (see below).
  _The script to import Babel-compiled modules in Closure Compiler is now:_
 
 ```js
