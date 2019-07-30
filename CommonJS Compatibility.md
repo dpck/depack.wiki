@@ -46,9 +46,9 @@ const {formatters} = module.exports;
 </summary>
 </details>
 
-Unlike the examples above, the infrastructure built with _Depack_ always uses modules when writing JavaScript, because that's the main static analysis method supported by _Depack_. The require statements are also supported, but when a require is broken up by a comment like `require(/*depack*/)`, it is kept and the module will be statically loaded.
+Unlike the examples above, the infrastructure built with _Depack_ always uses modules when writing JavaScript, because that's the main static analysis method supported by _Depack_. The require statements are also supported, but when a require is broken up by a comment like `require(/*depack*/'dep')`, it is kept and the module will be dynamically loaded at runtime.
 
-_ES6 modules_ make the correct static analysis of programs possible since exports now are not some random object that can change at runtime in code, but a set of APIs, i.e., `default` and `named` exports. When every single dependency of the compiled file is a module, there are no issues or special things to think about. However, when a package tries to use a CommonJS module, there are the following compatibility rules dictated by the current version of _GCC_.
+_ES6 modules_ make the correct static analysis of programs possible since exports now are not some random object that can change at runtime by code, but a set of concrete APIs, that is, the single `default` and all `named` exports. When every single dependency of the compiled file is a module, there are no issues or special things to think about. However, when a package tries to use a CommonJS module, there are the following compatibility rules dictated by the current version of _GCC_.
 
 ## Enabling Processing Of CommonJS Modules
 
@@ -62,12 +62,13 @@ The Closure Compiler requires a special flag `--process_common_js_modules` to en
 // ecma.js
 import commonJs from './common-js'
 
-console.log('requiring a common js from ecma:')
+console.log('Requiring a CommonJS'
+  + ' from ecma:')
 console.log(commonJs)
 
 
-
-// The default import using the import keyword 🙏🏾
+// The default import
+// using the import keyword 🙏🏾
 // 2018+ JavaScript <3
 ```
 </td><td>
@@ -91,7 +92,13 @@ console.log(commonJs2)
 <tr><td colspan="2">
 
 ```js
-e/2.jsx? does not exist, and index.jsx? file is not found in e/2
+Exit code 1
+e/2/ecma.js:2: ERROR - [JSC_DOES_NOT_HAVE_EXPORT] Requested module does not have an export "default".
+import commonJs from './common-js'
+^
+
+1 error(s), 0 warning(s)
+
 ```
 </td></tr>
 <tr><td colspan="2"></td></tr>
@@ -135,12 +142,13 @@ commonJs.named('world')
 // ecma.js
 import commonJs from './common-js'
 
-console.log('requiring a common js from ecma:')
+console.log('Requiring a CommonJS'
+  + ' from ecma:')
 console.log(commonJs)
 
 
-
-// The default import using the import keyword 🙏🏾
+// The default import
+// using the import keyword 🙏🏾
 // 2018+ JavaScript <3
 ```
 </td></tr>
