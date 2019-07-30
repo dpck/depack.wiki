@@ -100,8 +100,8 @@ console.log(erte.b(''))
 </td>
 <td>
 
-- ✅Do import a single default object.
-- ⛔️Do NOT import named exports.
+- ✅ Do import a single default object.
+- ⛔️ Do NOT import named exports.
 </td></tr>
 </table>
 
@@ -109,26 +109,26 @@ console.log(erte.b(''))
 <tr><th colspan="2"><em>Command & Generated JS</em></th></tr>
 <tr><td colspan="2">
 
-```
+```fs
 java -jar /Users/zavr/node_modules/google-closure-compiler-java/compiler.jar \
 --compilation_level ADVANCED --language_out ECMASCRIPT_2017 --formatting \
 PRETTY_PRINT --process_common_js_modules --package_json_entry_names module,main \
---entry_point example/babel.js --externs ../externs/v8/global.js --externs \
+--entry_point e/b.js --externs ../externs/v8/global.js --externs \
 ../externs/v8/global/buffer.js --externs ../externs/v8/nodejs.js
-Dependencies: @a-la/fixture-babel
-node_modules/@a-la/fixture-babel/build/index.js:6: WARNING - [JSC_TYPE_MISMATCH] assignment to property b of module$node_modules$$a_la$fixture_babel$build$index.default
+Modules: b/build/index.js
+b/build/index.js:6: WARNING - [JSC_TYPE_MISMATCH] assignment to property b of module$b$build$index.default
 found   : undefined
 required: function(?): ?
 exports.default = exports.b = exports.c = void 0;
                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-node_modules/@a-la/fixture-babel/build/index.js:6: WARNING - [JSC_TYPE_MISMATCH] assignment to property c of module$node_modules$$a_la$fixture_babel$build$index.default
+b/build/index.js:6: WARNING - [JSC_TYPE_MISMATCH] assignment to property c of module$b$build$index.default
 found   : undefined
 required: function(string): ?
 exports.default = exports.b = exports.c = void 0;
                               ^^^^^^^^^^^^^^^^^^
 
-0 error(s), 2 warning(s), 96.2% typed
+0 error(s), 2 warning(s), 94.4% typed
 
 ```
 </td></tr>
