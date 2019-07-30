@@ -92,7 +92,7 @@ exports.default = _default;
 <tr><td>
 
 ```js
-import erte from 'babel'
+import erte from 'babel-module'
 
 console.log(erte.default())
 console.log(erte.c(''))
@@ -106,8 +106,10 @@ console.log(erte.b(''))
 </td></tr>
 </table>
 
+Although it's impossible to use such code with _Babel_ runtime, the code above can be compiled using _Google Closure Compiler_.
+
 <table>
-<tr><th colspan="2"><em>Command & Generated JS</em></th></tr>
+<tr><th colspan="2"><em>Command & Warnings</em></th></tr>
 <tr><td colspan="2">
 
 ```fs
@@ -116,14 +118,14 @@ java -jar /Users/zavr/node_modules/google-closure-compiler-java/compiler.jar \
 PRETTY_PRINT --process_common_js_modules --package_json_entry_names module,main \
 --entry_point e/b.js --externs ../externs/v8/global.js --externs \
 ../externs/v8/global/buffer.js --externs ../externs/v8/nodejs.js
-Modules: b/index.js
-b/index.js:6: WARNING - [JSC_TYPE_MISMATCH] assignment to property b of module$b$index.default
+Modules: b/i.js
+b/i.js:6: WARNING - [JSC_TYPE_MISMATCH] assignment to property b of module$b$i.default
 found   : undefined
 required: function(?): ?
 exports.default = exports.b = exports.c = void 0;
                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-b/index.js:6: WARNING - [JSC_TYPE_MISMATCH] assignment to property c of module$b$index.default
+b/i.js:6: WARNING - [JSC_TYPE_MISMATCH] assignment to property c of module$b$i.default
 found   : undefined
 required: function(string): ?
 exports.default = exports.b = exports.c = void 0;
@@ -159,7 +161,7 @@ c
 b
 ```
 </td></tr>
-<tr><td colspan="2">_Trying to execute the output produces the correct result. OK, but what happens when we actually try to execute such program with <code>@babel/register</code>? This is needed for testing and development.</td></tr>
+<tr><td colspan="2">Trying to execute the output produces the correct result. OK, but what happens when we actually try to execute such program with <code>@babel/register</code>? This is needed for testing and development.</td></tr>
 <tr><td>
 
 ```ts
@@ -171,9 +173,9 @@ console.log(_build.default.default());
 TypeError: _build.default.default is not a function
     at Object.<anonymous> (erte/erte.js:3:13)
     at Module._compile (module.js:653:30)
-    at Module._compile (node_modules/pirates/lib/index.js:99:24)
+    at Module._compile (pirates/index.js:99:24)
     at Module._extensions..js (module.js:664:10)
-    at Object.newLoader [as .js] (node_modules/pirates/lib/index.js:104:7)
+    at Object.newLoader [as .js] (pirates/index.js:104:7)
     at Module.load (module.js:566:32)
     at tryModuleLoad (module.js:506:12)
     at Function.Module._load (module.js:498:3)
@@ -214,7 +216,7 @@ PRETTY_PRINT --process_common_js_modules --package_json_entry_names module,main 
 --entry_point e/1.js --externs ../externs/v8/global.js --externs \
 ../externs/v8/global/buffer.js --externs ../externs/v8/nodejs.js
 Dependencies: @a-la/fixture-babel
-Running Google Closure Compiler 20190709.           
+Running Google Closure Compiler 20190709..          
 ```
 </td></tr>
 <tr><td><code>depack e/1 -c -a -p --process_common_js_modules</code>
