@@ -1,5 +1,5 @@
 <p align="center"><a href="#table-of-contents">
-[[/.documentary/section-breaks/-1.svg]]
+  [[/.documentary/section-breaks/-1.svg]]
 </a></p>
 
 <table>

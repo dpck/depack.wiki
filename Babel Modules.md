@@ -111,13 +111,14 @@ Although it's impossible to use such code with _Babel_ runtime, the code above c
 <tr><th colspan="2"><em>Command & Warnings</em></th></tr>
 <tr><td colspan="2">
 
-```fs
-java -jar /Users/zavr/node_modules/google-closure-compiler-java/compiler.jar \
---compilation_level ADVANCED --language_out ECMASCRIPT_2017 --formatting \
+<pre>java -jar /Users/zavr/node_modules/google-closure-compiler-java/compiler.jar \
+--compilation_level ADVANCED --language_out ECMASCRIPT_2018 --formatting \
 PRETTY_PRINT --process_common_js_modules --package_json_entry_names module,main \
---entry_point e/b.js --externs ../externs/v8/global.js --externs \
-../externs/v8/global/buffer.js --externs ../externs/v8/nodejs.js
+--entry_point e/b.js --externs node_modules/@externs/nodejs/v8/global.js \
+--externs node_modules/@externs/nodejs/v8/global/buffer.js --externs \
+node_modules/@externs/nodejs/v8/nodejs.js
 Modules: b/i.js
+Running Google Closure Compiler 20190929<a id="_ind1" href="#_ind1"><img src="wiki/.documentary/indicatrix.gif"></a>
 b/i.js:6: WARNING - [JSC_TYPE_MISMATCH] assignment to property b of module$b$i.default
 found   : undefined
 required: function(?): ?
@@ -131,8 +132,7 @@ exports.default = exports.b = exports.c = void 0;
                               ^^^^^^^^^^^^^^^^^^
 
 0 error(s), 2 warning(s), 94.4% typed
-
-```
+</pre>
 </td></tr>
 <tr><td colspan="2">The command generates some warnings, but no errors.</td></tr>
 </table><table>
@@ -206,15 +206,15 @@ console.log(b())
 <tr><th><em>Command & Generated JS</em></th></tr>
 <tr><td>
 
-```
-java -jar /Users/zavr/node_modules/google-closure-compiler-java/compiler.jar \
---compilation_level ADVANCED --language_out ECMASCRIPT_2017 --formatting \
+<pre>java -jar /Users/zavr/node_modules/google-closure-compiler-java/compiler.jar \
+--compilation_level ADVANCED --language_out ECMASCRIPT_2018 --formatting \
 PRETTY_PRINT --process_common_js_modules --package_json_entry_names module,main \
---entry_point e/1.js --externs ../externs/v8/global.js --externs \
-../externs/v8/global/buffer.js --externs ../externs/v8/nodejs.js
+--entry_point e/1.js --externs node_modules/@externs/nodejs/v8/global.js \
+--externs node_modules/@externs/nodejs/v8/global/buffer.js --externs \
+node_modules/@externs/nodejs/v8/nodejs.js
 Modules: b/i.js
-Running Google Closure Compiler 20190709            
-```
+Running Google Closure Compiler 20190929<a id="_ind0" href="#_ind0"><img src="wiki/.documentary/indicatrix.gif"></a>
+</pre>
 </td></tr>
 <tr><td><code>depack e/1 -c -a -p --process_common_js_modules</code>
 <strong>stderr</strong></td></tr>

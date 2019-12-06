@@ -46,5 +46,5 @@ There are a few insignificant known issues with _Google Closure Compiler_.
     </details>
 
 <p align="center"><a href="#table-of-contents">
-[[/.documentary/section-breaks/0.svg]]
+  [[/.documentary/section-breaks/0.svg]]
 </a></p>

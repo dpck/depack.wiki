@@ -51,7 +51,7 @@ Unlike the examples above, the infrastructure built with _Depack_ always uses mo
 _ES6 modules_ make the correct static analysis of programs possible since exports now are not some random object that can change at runtime by code, but a set of concrete APIs, that is, the single `default` and all `named` exports. When every single dependency of the compiled file is a module, there are no issues or special things to think about. However, when a package tries to use a CommonJS module, there are the following compatibility rules dictated by the current version of _GCC_.
 
 <p align="center"><a href="#table-of-contents">
-[[/.documentary/section-breaks/0.svg]]
+  [[/.documentary/section-breaks/0.svg]]
 </a></p>
 
 ## Enabling Processing Of CommonJS Modules
@@ -127,7 +127,7 @@ The require statement will not trigger the addition of the flag if:
 In scenarios above, the compiler will leave the `require` call as it is because there was no `process_common_js_modules` flag. However, if there were other packages in _CommonJS_ format (required via the `main` field of their `package.json`), **ALL** requires will be processed. If _Depack_ didn't detect a _CommonJS_ module when you know there is one, just add the flag manually. Finally, _Depack_ assumes that the entry point is in ES6.
 
 <p align="center"><a href="#table-of-contents">
-[[/.documentary/section-breaks/1.svg]]
+  [[/.documentary/section-breaks/1.svg]]
 </a></p>
 
 ## Single Default Export
