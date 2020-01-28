@@ -118,7 +118,7 @@ PRETTY_PRINT --process_common_js_modules --package_json_entry_names module,main 
 --externs node_modules/@externs/nodejs/v8/global/buffer.js --externs \
 node_modules/@externs/nodejs/v8/nodejs.js
 Modules: b/i.js
-Running Google Closure Compiler 20190929<a id="_ind1" href="#_ind1"><img src="wiki/.documentary/indicatrix.gif"></a>
+Running Google Closure Compiler 20200112<a id="_ind1" href="#_ind1"><img src=".documentary/indicatrix.gif"></a>
 b/i.js:6: WARNING - [JSC_TYPE_MISMATCH] assignment to property b of module$b$i.default
 found   : undefined
 required: function(?): ?
@@ -213,7 +213,7 @@ PRETTY_PRINT --process_common_js_modules --package_json_entry_names module,main 
 --externs node_modules/@externs/nodejs/v8/global/buffer.js --externs \
 node_modules/@externs/nodejs/v8/nodejs.js
 Modules: b/i.js
-Running Google Closure Compiler 20190929<a id="_ind0" href="#_ind0"><img src="wiki/.documentary/indicatrix.gif"></a>
+Running Google Closure Compiler 20200112<a id="_ind0" href="#_ind0"><img src=".documentary/indicatrix.gif"></a>
 </pre>
 </td></tr>
 <tr><td><code>depack e/1 -c -a -p --process_common_js_modules</code>
