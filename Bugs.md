@@ -44,6 +44,22 @@ There are a few insignificant known issues with _Google Closure Compiler_.
     
     ```
     </details>
+1. [Destructuring is broken](https://github.com/google/closure-compiler/issues/3529) in Jan 2020 but should be fixed in Feb release.
+    ```js
+    (async () => {
+      const data = await fetch('https://api.com')
+      // should not be renamed
+      const { 'hello': hello } = data
+      console.log(hello)
+    })()
+    ```
+    <details>
+    <summary>Show destructuring Error</summary>
+
+    ```
+    'use strict';(async()=>{const a=(await fetch("https://api.com")).a;console.log(a)})();
+    ```
+    </details>
 
 <p align="center"><a href="#table-of-contents">
   [[/.documentary/section-breaks/0.svg]]
